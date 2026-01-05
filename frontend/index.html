@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3 Tier Web App</title>
+</head>
+<body>
+  <h2>User Form</h2>
+
+  <input type="text" id="username" placeholder="Enter Username"><br><br>
+  <input type="text" id="mobile" placeholder="Enter Mobile Number"><br><br>
+
+  <button onclick="submitData()">Submit</button>
+  <button onclick="viewData()">View Entries</button>
+
+  <h3>Stored Entries</h3>
+  <div id="output"></div>
+
+  <script>
+    function submitData() {
+      fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          mobile: document.getElementById('mobile').value
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert(data.message));
+    }
+
+    function viewData() {
+      fetch('api/entries')
+        .then(res => res.json())
+        .then(data => {
+          let output = '';
+          data.forEach(row => {
+            output += `<p>${row.username} - ${row.mobile}</p>`;
+          });
+          document.getElementById('output').innerHTML = output;
+        });
+    }
+  </script>
+</body>
+</html>
+
